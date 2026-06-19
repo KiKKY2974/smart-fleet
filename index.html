@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smart Fleet Management Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #f3f4f6; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Main Application Container -->
+    <div id="app" class="min-h-screen w-full flex flex-col md:flex-row">
+        
+        <!-- Mobile Header -->
+        <div class="md:hidden bg-slate-900 text-white p-4 flex justify-between items-center shadow-md z-20">
+            <div class="font-bold text-lg"><i class="fas fa-truck-shield text-emerald-500 mr-2"></i>SMART FLEET</div>
+            <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-2xl"><i class="fas fa-bars"></i></button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-800 w-full absolute top-14 left-0 z-10 shadow-xl border-b border-slate-700">
+            <a href="javascript:void(0)" onclick="openRequesterModal(); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full flex items-center px-6 py-4 text-slate-300 hover:bg-slate-700 transition-colors"><i class="fas fa-file-circle-plus w-6 text-blue-400"></i> ขอใช้รถใหม่ (หน่วยนอก)</a>
+            <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=Missions" target="_blank" rel="noopener noreferrer" class="w-full flex items-center px-6 py-4 text-slate-300 hover:bg-slate-700 transition-colors"><i class="fas fa-clipboard-list w-6 text-emerald-400"></i> จัดการภารกิจ (นายสถานี)</a>
+            <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=My+Missions" target="_blank" rel="noopener noreferrer" class="w-full flex items-center px-6 py-4 text-slate-300 hover:bg-slate-700 transition-colors"><i class="fas fa-id-card w-6 text-orange-400"></i> ภารกิจของฉัน (พลขับ)</a>
+            <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=Vehicles" target="_blank" rel="noopener noreferrer" class="w-full flex items-center px-6 py-4 text-slate-300 hover:bg-slate-700 transition-colors"><i class="fas fa-truck w-6 text-slate-400"></i> ยานพาหนะ (นายสถานี)</a>
+            <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=Drivers" target="_blank" rel="noopener noreferrer" class="w-full flex items-center px-6 py-4 text-slate-300 hover:bg-slate-700 transition-colors"><i class="fas fa-id-card w-6 text-slate-400"></i> พลขับทหาร (นายสถานี)</a>
+            <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=Dashboard" target="_blank" rel="noopener noreferrer" class="w-full flex items-center px-6 py-4 text-slate-300 hover:bg-slate-700 transition-colors"><i class="fas fa-chart-pie w-6 text-indigo-400"></i> แผงควบคุม (ผู้บังคับบัญชา)</a>
+            <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=Audit" target="_blank" rel="noopener noreferrer" class="w-full flex items-center px-6 py-4 text-slate-300 hover:bg-slate-700 transition-colors"><i class="fas fa-shield-halved w-6 text-rose-400"></i> ตรวจสอบ AI Audit</a>
+        </div>
+
+        <!-- Desktop Sidebar -->
+        <div class="hidden md:flex flex-col w-64 bg-slate-900 text-white h-screen shadow-xl sticky top-0">
+            <div class="p-6 text-center border-b border-slate-800">
+                <i class="fas fa-truck-shield text-4xl text-emerald-500 mb-2"></i>
+                <h1 class="text-xl font-bold tracking-wider">SMART FLEET</h1>
+                <p class="text-xs text-slate-400 uppercase tracking-widest mt-1">Portal Center</p>
+            </div>
+            <div class="flex-1 py-4 overflow-y-auto space-y-1">
+                <a href="javascript:void(0)" onclick="openRequesterModal()" class="w-full flex items-center px-6 py-4 text-slate-300 hover:bg-slate-700 transition-colors"><i class="fas fa-file-circle-plus w-6 text-blue-400"></i> ขอใช้รถใหม่ (หน่วยนอก)</a>
+                <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=Missions" target="_blank" rel="noopener noreferrer" class="w-full flex items-center px-6 py-4 text-slate-300 hover:bg-slate-700 transition-colors"><i class="fas fa-clipboard-list w-6 text-emerald-400"></i> จัดการภารกิจ (นายสถานี)</a>
+                <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=My+Missions" target="_blank" rel="noopener noreferrer" class="w-full flex items-center px-6 py-4 text-slate-300 hover:bg-slate-700 transition-colors"><i class="fas fa-id-card w-6 text-orange-400"></i> ภารกิจของฉัน (พลขับ)</a>
+                <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=Vehicles" target="_blank" rel="noopener noreferrer" class="w-full flex items-center px-6 py-4 text-slate-300 hover:bg-slate-700 transition-colors"><i class="fas fa-truck w-6 text-slate-400"></i> ยานพาหนะ (นายสถานี)</a>
+                <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=Drivers" target="_blank" rel="noopener noreferrer" class="w-full flex items-center px-6 py-4 text-slate-300 hover:bg-slate-700 transition-colors"><i class="fas fa-id-card w-6 text-slate-400"></i> พลขับทหาร (นายสถานี)</a>
+                <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=Dashboard" target="_blank" rel="noopener noreferrer" class="w-full flex items-center px-6 py-4 text-slate-300 hover:bg-slate-700 transition-colors"><i class="fas fa-chart-pie w-6 text-indigo-400"></i> แผงควบคุม (ผู้บังคับบัญชา)</a>
+                <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=Audit" target="_blank" rel="noopener noreferrer" class="w-full flex items-center px-6 py-4 text-slate-300 hover:bg-slate-700 transition-colors"><i class="fas fa-shield-halved w-6 text-rose-400"></i> ตรวจสอบ AI Audit</a>
+            </div>
+            <div class="p-4 border-t border-slate-800 text-center text-xs text-slate-500">
+                <p>Smart Fleet Management v3.0</p>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-h-screen overflow-x-hidden">
+            
+            <!-- Topbar -->
+            <header class="bg-white shadow-sm px-6 py-4 flex justify-between items-center z-10">
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm font-semibold text-slate-500">สถานะระบบ:</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">เชื่อมต่อ Google Sheets & AppSheet แล้ว</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <p class="text-sm font-bold text-slate-800">ศูนย์ควบคุมการเดินรถ</p>
+                        <p class="text-xs text-slate-500">Portal หน้าแรก</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 font-bold">
+                        SF
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Body -->
+            <main class="flex-1 p-6 space-y-6 fade-in max-w-7xl w-full mx-auto">
+                
+                <!-- Welcome Banner -->
+                <div class="bg-gradient-to-r from-slate-800 to-slate-950 rounded-2xl p-6 md:p-8 text-white shadow-lg relative overflow-hidden">
+                    <div class="relative z-10 max-w-2xl">
+                        <h2 class="text-2xl md:text-3xl font-bold mb-2">ยินดีต้อนรับสู่ศูนย์กลางควบคุมยานพาหนะ</h2>
+                        <p class="text-slate-300 text-sm md:text-base mb-4 leading-relaxed">
+                            ระบบนี้ใช้ **AppSheet** เป็นระบบปฏิบัติงานหลักสำหรับการจัดการรถยนต์ พลขับ การจัดภารกิจ และการส่งอีเมลแจ้งเตือนอัตโนมัติ โดยใช้หน้าเว็บนี้เป็นศูนย์รวมเมนูและลิงก์ทางเข้าเพื่อความสะดวกของผู้ใช้งาน
+                        </p>
+                        <div class="inline-flex items-center text-xs font-semibold px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-lg">
+                            <i class="fas fa-circle-check mr-1.5 animate-pulse"></i> ข้อมูลบันทึกทั้งหมดจะถูกส่งลงฐานข้อมูล Google Sheets แบบ Real-time
+                        </div>
+                    </div>
+                    <div class="absolute right-0 bottom-0 opacity-10 transform translate-x-10 translate-y-10 hidden lg:block">
+                        <i class="fas fa-truck-shield text-[15rem]"></i>
+                    </div>
+                </div>
+
+                <!-- Role Selection Gateway (4 Big Cards) -->
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                        <i class="fas fa-user-shield text-emerald-600 mr-2"></i> เลือกบทบาทผู้ใช้งานเพื่อเข้าใช้งานระบบ (Role Gateway)
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- Card 1: ผู้ร้องขอใช้รถ (Requester) -->
+                        <div onclick="openRequesterModal()" class="group bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md hover:border-slate-200 transition-all flex flex-col justify-between h-48 cursor-pointer">
+                            <div class="flex justify-between items-start">
+                                <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-file-circle-plus"></i>
+                                </div>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">กำลังพลทั่วไป / หน่วยนอก</span>
+                            </div>
+                            <div class="mt-4">
+                                <h4 class="font-bold text-slate-800 group-hover:text-blue-600 transition-colors text-lg">1. ผู้ร้องขอใช้รถ (Requester)</h4>
+                                <p class="text-xs text-slate-500 mt-1">ยื่นคำร้องขอใช้ยานพาหนะหลวงออนไลน์ สำหรับภารกิจทั่วไป (ไม่ต้องลงชื่อเข้าใช้ระบบ AppSheet)</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: นายสถานีขนส่ง (Dispatcher) -->
+                        <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=Missions" target="_blank" rel="noopener noreferrer" class="group bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md hover:border-slate-200 transition-all flex flex-col justify-between h-48">
+                            <div class="flex justify-between items-start">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-clipboard-list"></i>
+                                </div>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">นายสถานี (Dispatcher)</span>
+                            </div>
+                            <div class="mt-4">
+                                <h4 class="font-bold text-slate-800 group-hover:text-emerald-600 transition-colors text-lg">2. จัดการภารกิจและจัดยานพาหนะ</h4>
+                                <p class="text-xs text-slate-500 mt-1">ตรวจสอบคำขอ อนุมัติการจัดหารถและกำลังพลพลขับทหาร ประจำแผนกขนส่ง</p>
+                            </div>
+                        </a>
+
+                        <!-- Card 3: พลขับ (Driver) -->
+                        <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=My+Missions" target="_blank" rel="noopener noreferrer" class="group bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md hover:border-slate-200 transition-all flex flex-col justify-between h-48">
+                            <div class="flex justify-between items-start">
+                                <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-id-card"></i>
+                                </div>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">พลขับทหาร (Driver)</span>
+                            </div>
+                            <div class="mt-4">
+                                <h4 class="font-bold text-slate-800 group-hover:text-orange-600 transition-colors text-lg">3. ภารกิจของฉัน (My Missions)</h4>
+                                <p class="text-xs text-slate-500 mt-1">ตรวจสอบภารกิจที่ได้รับมอบหมาย กดปุ่มเริ่มเพื่อคีย์เลขไมล์รถหลวง และปิดงานปฏิบัติการ</p>
+                            </div>
+                        </a>
+
+                        <!-- Card 4: ผู้บังคับบัญชา (Commander) -->
+                        <a href="https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=Dashboard" target="_blank" rel="noopener noreferrer" class="group bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md hover:border-slate-200 transition-all flex flex-col justify-between h-48">
+                            <div class="flex justify-between items-start">
+                                <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">ผู้บังคับบัญชา (Commander)</span>
+                            </div>
+                            <div class="mt-4">
+                                <h4 class="font-bold text-slate-800 group-hover:text-indigo-600 transition-colors text-lg">4. แผงควบคุมหลัก & AI Audit</h4>
+                                <p class="text-xs text-slate-500 mt-1">ตรวจสอบแดชบอร์ดสถิติ ภาพรวมการเดินรถ และความผิดปกติเพื่อบริหารหน่วยงาน (ดูได้อย่างเดียว)</p>
+                            </div>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Presentation Dashboard (Clearly Labeled Demo Widget) -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800"><i class="fas fa-display text-slate-500 mr-1.5"></i> แดชบอร์ดสรุปสถิติจำลอง (Demo Dashboard)</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">* ข้อมูลตัวอย่างเพื่อประกอบการนำเสนอและพรีเซนต์เท่านั้น (ข้อมูลจริงจะอยู่ในระบบปฏิบัติการ AppSheet)</p>
+                        </div>
+                        <span class="mt-2 md:mt-0 px-2 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold uppercase tracking-wider">Presentation Only</span>
+                    </div>
+
+                    <!-- Statistics Cards (Demo) -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-xl text-center">
+                            <span class="text-slate-500 text-xs font-semibold block">จำนวนรถทั้งหมด</span>
+                            <span class="text-2xl font-bold text-slate-800 block mt-1">4 คัน</span>
+                        </div>
+                        <div class="bg-emerald-50/50 p-4 rounded-xl text-center">
+                            <span class="text-emerald-700 text-xs font-semibold block">รถพร้อมใช้งาน</span>
+                            <span class="text-2xl font-bold text-emerald-800 block mt-1">3 คัน</span>
+                        </div>
+                        <div class="bg-blue-50/50 p-4 rounded-xl text-center">
+                            <span class="text-blue-700 text-xs font-semibold block">รถกำลังวิ่งงาน</span>
+                            <span class="text-2xl font-bold text-blue-800 block mt-1">0 คัน</span>
+                        </div>
+                        <div class="bg-amber-50/50 p-4 rounded-xl text-center">
+                            <span class="text-amber-700 text-xs font-semibold block">รถอยู่ระหว่างซ่อม</span>
+                            <span class="text-2xl font-bold text-amber-800 block mt-1">1 คัน</span>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Requester Instruction Modal -->
+    <div id="requester-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 transform transition-all scale-95 opacity-0 duration-300" id="modal-container">
+            <!-- Header -->
+            <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
+                <h3 class="font-bold text-lg flex items-center"><i class="fas fa-file-circle-plus text-emerald-500 mr-2"></i> คำชี้แจงการขอใช้รถหลวง (สำหรับหน่วยนอก)</h3>
+                <button onclick="closeRequesterModal()" class="text-slate-400 hover:text-white transition-colors"><i class="fas fa-xmark text-xl"></i></button>
+            </div>
+            <!-- Body -->
+            <div class="p-6 space-y-4 text-sm text-slate-600 leading-relaxed">
+                <p class="font-semibold text-slate-800">โปรดดำเนินตามสเตปดังต่อไปนี้ เพื่อความรวดเร็วและถูกต้อง:</p>
+                <div class="space-y-3">
+                    <div class="flex items-start">
+                        <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs mr-3 mt-0.5 shrink-0">1</span>
+                        <p>คลิกเปิดแบบฟอร์ม <strong>Google Form</strong> (จากปุ่มด้านล่าง) เพื่อกรอกคำขอใช้รถออนไลน์</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs mr-3 mt-0.5 shrink-0">2</span>
+                        <p>ระบุความเร่งด่วน จุดหมายปลายทาง วันเวลา และเลือกว่าต้องการ <strong>ขับเอง</strong> หรือ <strong>ต้องการพลขับ</strong></p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs mr-3 mt-0.5 shrink-0">3</span>
+                        <p>เมื่อนายสถานีจัดรถเสร็จสิ้น ระบบจะ <strong>ส่งอีเมลยืนยันผลอนุมัติ</strong> พร้อมข้อมูลรถ/พลขับกลับไปยังอีเมลของท่าน</p>
+                    </div>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-amber-800 text-xs mt-4">
+                    <i class="fas fa-circle-exclamation mr-1.5"></i> <strong>ข้อควรระวัง:</strong> กรุณากรอก <strong>อีเมล Gmail จริง</strong> ในแบบฟอร์มเพื่อไม่ให้พลาดการรับแจ้งเตือนการอนุมัติรถหลวง
+                </div>
+            </div>
+            <!-- Footer -->
+            <div class="bg-slate-50 px-6 py-4 flex flex-col sm:flex-row sm:justify-end gap-3 border-t border-slate-100">
+                <button onclick="closeRequesterModal()" class="w-full sm:w-auto px-4 py-2 border border-slate-300 rounded-xl text-slate-700 font-semibold hover:bg-slate-100 transition-colors text-sm">ย้อนกลับ</button>
+                <a id="modal-form-link" href="#" target="_blank" rel="noopener noreferrer" onclick="closeRequesterModal()" class="w-full sm:w-auto px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-xl text-center hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-200 transition-all text-sm flex items-center justify-center"><i class="fas fa-square-arrow-up-right mr-1.5"></i> เปิดแบบฟอร์ม Google Form</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Controllers -->
+    <script>
+        // ลิงก์ระบบหลักของโปรเจกต์
+        const SMART_FLEET_LINKS = {
+            // ลิงก์สำหรับผู้ขอใช้รถทั่วไป (Google Form)
+            googleForm: "https://docs.google.com/forms/d/e/1FAIpQLSdX4uYq-X_8v9f4G2_your_form_id_here/viewform?usp=sf_link", // ใส่ลิงก์ฟอร์มจริงตรงนี้
+            
+            // ลิงก์ระบบ AppSheet
+            dispatcherMissions: "https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=Missions",
+            driverMissions: "https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=My+Missions",
+            commanderDashboard: "https://www.appsheet.com/start/3e5ac6bc-9b45-46a6-bb7e-e946f2b5391a#view=Dashboard"
+        };
+
+        function openRequesterModal() {
+            const modal = document.getElementById('requester-modal');
+            const container = document.getElementById('modal-container');
+            const formLink = document.getElementById('modal-form-link');
+            
+            formLink.href = SMART_FLEET_LINKS.googleForm;
+            modal.classList.remove('hidden');
+            // Trigger animation
+            setTimeout(() => {
+                container.classList.remove('scale-95', 'opacity-0');
+                container.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeRequesterModal() {
+            const modal = document.getElementById('requester-modal');
+            const container = document.getElementById('modal-container');
+            
+            container.classList.remove('scale-100', 'opacity-100');
+            container.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
